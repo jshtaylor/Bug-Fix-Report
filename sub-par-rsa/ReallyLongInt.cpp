@@ -28,12 +28,9 @@ ReallyLongInt::ReallyLongInt(long long num)
       num = -num;
    }
 
-
-   unsigned numDigits;
-
    if(num == 0)
    {
-      numDigits = 1;
+   
       this ->numDigits = 1;
 
    }
@@ -47,8 +44,8 @@ ReallyLongInt::ReallyLongInt(long long num)
       
       d[this -> numDigits - i - 1] = num % 10;
       num /= 10;
-      digits = d;
    }
+   digits = d;
    
 }
 
@@ -374,7 +371,7 @@ ReallyLongInt ReallyLongInt::add(const ReallyLongInt& other) const
 
 ReallyLongInt operator+(const ReallyLongInt& x, const ReallyLongInt& y)
 {
-   return x.mult(y);
+   return x.add(y);
 }
 
 ReallyLongInt& ReallyLongInt::operator+=(const ReallyLongInt& other)
@@ -405,7 +402,7 @@ ReallyLongInt ReallyLongInt::sub(const ReallyLongInt& other) const
 
 ReallyLongInt operator-(const ReallyLongInt& x, const ReallyLongInt& y)
 {
-   return x.add(y);
+   return x.sub(y);
 }
 
 ReallyLongInt& ReallyLongInt::operator-=(const ReallyLongInt& other)

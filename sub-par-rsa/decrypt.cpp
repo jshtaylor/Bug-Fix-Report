@@ -30,7 +30,6 @@ int main(int argc, char** argv)
    keyIn >> key2str;
    ReallyLongInt key1(key1str);
    ReallyLongInt key2(key2str);
-   WasteTimeAndBeSlow(5);
 
    string c;
    fin >> c;

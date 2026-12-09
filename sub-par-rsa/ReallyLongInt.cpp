@@ -28,20 +28,24 @@ ReallyLongInt::ReallyLongInt(long long num)
       num = -num;
    }
 
+
    unsigned numDigits;
 
    if(num == 0)
    {
       numDigits = 1;
+      this ->numDigits = 1;
+
    }
    else
    {
-      numDigits = log10(num) + 1;
+      this -> numDigits = log10(num) + 1;
    }
+   unsigned* d = new unsigned[this->numDigits];
    for(unsigned i = 0; i < numDigits; i++)
    {
-      unsigned* d = new unsigned[numDigits - i];
-      d[numDigits - i - 1] = num % 10;
+      
+      d[this -> numDigits - i - 1] = num % 10;
       num /= 10;
       digits = d;
    }
@@ -124,8 +128,8 @@ void ReallyLongInt::removeLeadingZeros(unsigned* x, unsigned& xSize) const
 
 ReallyLongInt::~ReallyLongInt()
 {
+   delete[] this->digits;
    this->digits = nullptr;
-   delete this->digits;
 }
 
 bool ReallyLongInt::absGreater(const ReallyLongInt& other) const

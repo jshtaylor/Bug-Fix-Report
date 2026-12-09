@@ -24,6 +24,12 @@ int main(int argc, char** argv)
    ofstream publicOut(argv[1]); // output file for public key
    ofstream privateOut(argv[2]); // output file for private key
 
+   // 1. Check that both output files opened before running
+   if(!publicOut || !privateOut){
+      cerr << "Error: Could not open output key files." << endl;
+      return 1;
+   }
+
    ReallyLongInt p = make_large_prime();
    ReallyLongInt q = make_large_prime();
    cout << "Using p: " << p << endl;
@@ -82,9 +88,16 @@ int main(int argc, char** argv)
    publicOut << e << " " << product << endl;
    privateOut << d << " " << product << endl;
 
-   // print absolute path of publicOut / argv[1] file
+   // 2. Safely resolve and print the absolute paths
    char *absPathPUB = realpath(argv[1], NULL);
-   cout << "Wrote public key to '" << absPathPUB << "'" <<endl;
+   if(absPathPUB) {
+      cout << "Wrote public key to '" << absPathPUB << "'" << endl;
+      free(absPathPUB);
+   }
+
    char *absPathPRI = realpath(argv[2], NULL);
-   cout << "Wrote private keys to '" << absPathPRI << "'" << endl;
+   if(absPathPRI) {
+      cout << "Wrote private keys to '" << absPathPRI << "'" << endl;
+      free(absPathPRI);
+   }
 }

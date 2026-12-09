@@ -27,3 +27,5 @@ clean:
 	rm -f -r *.gcda *.gcno *.gcov *.info coverage
 	rm -f *~
 	rm -f private.key public.key
+	rm -f some_file_dec.txt
+	rm -f sime_file_enc.txt

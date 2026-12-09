@@ -28,4 +28,4 @@ clean:
 	rm -f *~
 	rm -f private.key public.key
 	rm -f some_file_dec.txt
-	rm -f sime_file_enc.txt
+	rm -f some_file_enc.txt

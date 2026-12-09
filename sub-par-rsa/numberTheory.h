@@ -5,6 +5,7 @@
 #define NUMBER_THEORY
 
 #include <cmath>
+#include <climits>
 
 template<class X>
 bool isPrime(const X& x);
@@ -14,8 +15,6 @@ X extendedEuclid(const X& a, const X& b, X* x, X* y);
 
 template<class X>
 X modPower(const X& base, const X& exponent, const X& modulo);
-
-template<class X>
 
 
 // normally we don't like to #include a cpp file, but

@@ -2,7 +2,6 @@
 // Author: Mateo
 
 #include <cmath>
-#include <climits>
 
 template<class X>
 bool isPrime(const X& x)
@@ -15,21 +14,15 @@ bool isPrime(const X& x)
    {
       return true;
    }
-   else
-   {
-      if(x % 2 == 0)
-      {
-      for(X i = 5; i * i <= x; i+=2)
-      {
-	 if(x%i == 0)
-	 {
-	    return false;
-	 }
-      }
-      return true;
+   else if(x % 2== 0){
+      return false;
    }
+   for(X i = 5; i * i <= x; i+=2){
+      if(x % i == 0){
+	      return false;
+	   }
    }
-   return false;
+   return true;
 }
 
 template<class X>

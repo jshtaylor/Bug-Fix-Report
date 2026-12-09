@@ -5,6 +5,8 @@
 #include "ReallyLongInt.h"
 #include "numberTheory.h"
 #include "primegen.h"
+#include <cstdlib>
+#include <ctime>
 
 
 
@@ -38,7 +40,7 @@ ReallyLongInt make_large_prime(void){
     // using unsigned long long int since
     // using ReallyLongInt will be even slower!
     long long int cand = rand();
-    while(!isPrime(cand)){
+    while(cand <100 || !is_prime(cand)){
     	cand = rand();
     }
     return ReallyLongInt(cand);

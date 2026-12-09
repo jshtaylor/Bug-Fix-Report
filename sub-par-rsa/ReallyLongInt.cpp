@@ -22,13 +22,16 @@ ReallyLongInt::ReallyLongInt()
 ReallyLongInt::ReallyLongInt(long long num)
 {
    isNeg = false;
+   unsigned long long uNum;
    if(num < 0)
    {
       isNeg = true;
-      num = -num;
+      uNum = -static_cast<unsigned long long>(num);
+   } else{
+      uNum = static_cast<unsigned long long>(num);
    }
 
-   if(num == 0)
+   if(uNum == 0)
    {
    
       this ->numDigits = 1;
@@ -36,14 +39,14 @@ ReallyLongInt::ReallyLongInt(long long num)
    }
    else
    {
-      this -> numDigits = log10(num) + 1;
+      this -> numDigits = log10(uNum) + 1;
    }
    unsigned* d = new unsigned[this->numDigits];
    for(unsigned i = 0; i < numDigits; i++)
    {
       
-      d[this -> numDigits - i - 1] = num % 10;
-      num /= 10;
+      d[this -> numDigits - i - 1] = uNum % 10;
+      uNum /= 10;
    }
    digits = d;
    
@@ -51,6 +54,14 @@ ReallyLongInt::ReallyLongInt(long long num)
 
 ReallyLongInt::ReallyLongInt(const string& numString)
 {
+   if(numString.empty() || numString == "-")
+   {
+      isNeg = false;
+      numDigits = 1;
+      digits = new unsigned[1]{0};
+      return;
+   }
+
    unsigned start = 0;
    isNeg = false;
    if(numString[0] == '-')
@@ -460,6 +471,11 @@ ReallyLongInt& ReallyLongInt::operator*=(const ReallyLongInt& other)
 
 void ReallyLongInt::absDiv(const ReallyLongInt& denominator, ReallyLongInt& quotient, ReallyLongInt& remainder) const
 {
+   if(denominator == 0)
+   {
+      throw std::invalid_argument("Division by zero");
+   }
+
    quotient = 0;
    remainder = 0;
    
@@ -470,8 +486,8 @@ void ReallyLongInt::absDiv(const ReallyLongInt& denominator, ReallyLongInt& quot
       char quot = 0;
       while(!denominator.absGreater(remainder))
       {
-	 remainder = remainder.absSub(denominator);
-	 quot++;
+         remainder = remainder.absSub(denominator);
+         quot++;
       }
 
       quotient = quotient*10 + quot;

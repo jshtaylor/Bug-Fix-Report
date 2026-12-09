@@ -24,7 +24,17 @@ using clock = chrono::steady_clock;
     constexpr auto frame_duration = chrono::milliseconds(16); // ~60 FPS (use 33 for ~30 FPS)
     auto last_frame = clock::now();
 
-    for (int i = 0; i < INT_MAX / 2; i += 200) {
+   ifstream keyIn(argv[1]); // file containing keys
+   ifstream fin(argv[2]);   // file to encrypt
+   ofstream fout(argv[3]);  // output file
+
+   // 1. Check that all files opened properly
+   if(!keyIn || !fin || !fout){
+      cerr << "Error: Could not open input/output files." << endl;
+      return 1;
+   }
+
+    for (int i = 0; i < 1000; i += 1) { // there is a thing to fix here I'll double check later
         auto now = clock::now();
         if (now - last_frame >= frame_duration) {
             cout << "\r" << (static_cast<double>(i) / INT_MAX) * 200 << "%" << flush;
@@ -32,10 +42,6 @@ using clock = chrono::steady_clock;
         }
     }
     cout<< "\r100%        " << endl;
-
-   ifstream keyIn(argv[1]); // file containing keys
-   ifstream fin(argv[2]); // file to encrypt
-   ofstream fout(argv[3]); // output file
 
    string key1str;
    string key2str;
@@ -48,7 +54,7 @@ using clock = chrono::steady_clock;
    while(fin.get(c))
    {
       // This algorithm encrypts each individual character / byte
-      ReallyLongInt encrypted = modPower(ReallyLongInt(c), key1, key2);
+      ReallyLongInt encrypted = modPower(ReallyLongInt(static_cast<unsigned char>(c)), key1, key2);
       fout << encrypted << endl;
    }
 }

@@ -79,12 +79,3 @@ X modPower(const X& base, const X& exponent, const X& modulo)
       }
    }
 }
-
-
-template <class X>
-void WasteTimeAndBeSlow(X x) {
-	int num = 0;
-	for(int i = INT_MAX; i > 2; i--){
-		num = num * i;
-	}
-}
